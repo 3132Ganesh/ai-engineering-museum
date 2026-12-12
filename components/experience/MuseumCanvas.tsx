@@ -5,35 +5,54 @@ import { useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import AICore from "./AICore";
+import CloudMuseum from "./CloudMuseum";
 
-function CameraController({ entered }: { entered: boolean }) {
-  const targetPosition = useRef(new THREE.Vector3(0, 0, 9));
-  const targetFocus = useRef(new THREE.Vector3(0, 0, 0));
+function SceneTransition({ entered }: { entered: boolean }) {
+  const core = useRef<THREE.Group>(null);
 
   useFrame(({ camera }, delta) => {
-    targetPosition.current.set(
-      entered ? 0.55 : 0,
-      entered ? 1.1 : 0,
-      entered ? 4.6 : 9
-    );
-    targetFocus.current.set(0, 0, 0);
+    const t = 1 - Math.exp(-delta * 1.1);
 
-    const transition = 1 - Math.exp(-delta * 1.25);
-    camera.position.lerp(targetPosition.current, transition);
-    camera.lookAt(targetFocus.current);
+    const targetPosition = entered
+      ? new THREE.Vector3(0, 3.5, 17)
+      : new THREE.Vector3(0, 0, 9);
+
+    const targetLookAt = entered
+      ? new THREE.Vector3(0, 1, -2)
+      : new THREE.Vector3(0, 0, 0);
+
+    camera.position.lerp(targetPosition, t);
+    camera.lookAt(targetLookAt);
 
     if (camera instanceof THREE.PerspectiveCamera) {
       camera.fov = THREE.MathUtils.damp(
         camera.fov,
-        entered ? 38 : 45,
-        1.25,
+        entered ? 48 : 45,
+        1.2,
         delta
       );
       camera.updateProjectionMatrix();
     }
+
+    if (core.current) {
+      const scale = entered ? 0.001 : 1;
+
+      core.current.scale.lerp(
+        new THREE.Vector3(scale, scale, scale),
+        t
+      );
+    }
   });
 
-  return null;
+  return (
+    <>
+      <group ref={core}>
+        <AICore />
+      </group>
+
+      <CloudMuseum active={entered} />
+    </>
+  );
 }
 
 export default function MuseumCanvas({
@@ -46,7 +65,11 @@ export default function MuseumCanvas({
       <Canvas
         camera={{ position: [0, 0, 9], fov: 45 }}
         dpr={[1, 1.5]}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        gl={{
+          antialias: true,
+          alpha: true,
+          powerPreference: "high-performance",
+        }}
         onCreated={({ gl }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
           gl.toneMappingExposure = 1.15;
@@ -54,8 +77,7 @@ export default function MuseumCanvas({
       >
         <color attach="background" args={["#070711"]} />
 
-        <CameraController entered={entered} />
-        <AICore />
+        <SceneTransition entered={entered} />
       </Canvas>
     </div>
   );

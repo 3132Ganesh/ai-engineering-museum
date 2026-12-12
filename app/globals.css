@@ -849,3 +849,197 @@ h1, h2 {
     transition: none;
   }
 }
+
+/* =========================================
+   AI MUSEUM — CINEMATIC LANDING IMPROVEMENTS
+========================================= */
+
+/* Keep the 3D scene behind the interface */
+.museum-canvas {
+  z-index: 0;
+}
+
+/* Atmospheric lighting and text readability */
+.museum-landing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 3, 9, 0.96) 0%,
+      rgba(3, 3, 9, 0.84) 30%,
+      rgba(3, 3, 9, 0.28) 57%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse at 75% 50%,
+      rgba(255, 115, 40, 0.08),
+      transparent 48%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(3, 3, 9, 0.55),
+      transparent 25%,
+      transparent 80%,
+      rgba(3, 3, 9, 0.35)
+    );
+}
+
+/* Hero composition */
+.hero-content {
+  z-index: 2;
+  left: 8%;
+  width: min(490px, 82%);
+}
+
+.hero-content h1 {
+  font-size: clamp(46px, 6vw, 78px);
+  line-height: 1.04;
+  letter-spacing: -3.5px;
+  text-shadow: 0 4px 35px rgba(0, 0, 0, 0.4);
+}
+
+.hero-content p {
+  max-width: 390px;
+  color: #b7b3c8;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* More refined CTA */
+.enter-button {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(190, 172, 255, 0.4);
+  background: linear-gradient(110deg, #9274ff, #547eff);
+  box-shadow:
+    0 0 25px rgba(118, 90, 255, 0.22),
+    inset 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.enter-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 45px rgba(118, 90, 255, 0.5);
+}
+
+/* Exhibition panel */
+.museum-entry {
+  background: rgba(7, 7, 17, 0.88);
+  border: 1px solid rgba(157, 129, 255, 0.35);
+  box-shadow: 0 20px 100px rgba(0, 0, 0, 0.5);
+}
+
+.exhibition-item {
+  min-height: 68px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.exhibition-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(140, 114, 255, 0.12);
+}
+
+/* Footer and navigation layering */
+.museum-header,
+.museum-footer {
+  z-index: 3;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .museum-landing::before {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(3, 3, 9, 0.82),
+        rgba(3, 3, 9, 0.42)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(3, 3, 9, 0.75),
+        transparent 65%
+      );
+  }
+
+  .hero-content {
+    left: 7%;
+    width: 86%;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(42px, 11vw, 64px);
+    letter-spacing: -2px;
+  }
+
+  .hero-content p {
+    font-size: 13px;
+  }
+
+  .museum-header {
+    height: 70px;
+    padding: 0 5%;
+  }
+
+  .museum-footer {
+    padding: 16px 5%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-button,
+  .exhibition-item {
+    transition: none;
+  }
+}
+
+.exhibition-concepts {
+  margin-top: 25px;
+}
+
+.exhibition-concepts .small-label {
+  display: block;
+  margin-bottom: 12px;
+  color: #a99aff;
+}
+
+.museum-entry > .enter-button {
+  align-self: flex-start;
+  margin-top: 25px;
+}
+
+.museum-entry > p {
+  max-width: 650px;
+  line-height: 1.9;
+}
+
+.exhibition-item {
+  font-family: 'DM Sans', sans-serif;
+}
+
+@media (max-width: 700px) {
+  .museum-entry {
+    justify-content: flex-start;
+  }
+
+  .museum-entry h2 {
+    font-size: 30px;
+  }
+}
+.exhibition-concepts .exhibition-item {
+  justify-content: flex-start;
+  gap: 14px;
+  cursor: default;
+}
+
+.exhibition-concepts .exhibition-item:hover {
+  transform: none;
+  border-color: #ffffff19;
+  background: #ffffff08;
+}
+.museum-entry {
+  background: rgba(5, 5, 14, 0.96);
+  backdrop-filter: blur(24px);
+}

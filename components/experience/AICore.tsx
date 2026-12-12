@@ -177,22 +177,39 @@ function PhotonHalo() {
   );
 }
 
+
 export default function AICore() {
   const blackHole = useRef<THREE.Group>(null);
 
   useFrame((state, delta) => {
     if (!blackHole.current) return;
 
+    // Responsive positioning based on screen aspect ratio
+    const aspect = state.size.width / state.size.height;
+
+    const baseX =
+      aspect < 0.75 ? 1.0 :
+      aspect < 1.15 ? 1.45 :
+      1.8;
+
+    // Subtle mouse interaction around the new position
+    const targetX = baseX + state.pointer.x * 0.18;
+    const targetY = state.pointer.y * 0.12;
+
     blackHole.current.rotation.z += delta * 0.008;
-    blackHole.current.position.x = THREE.MathUtils.lerp(
+
+    blackHole.current.position.x = THREE.MathUtils.damp(
       blackHole.current.position.x,
-      state.pointer.x * 0.38,
-      0.025
+      targetX,
+      2,
+      delta
     );
-    blackHole.current.position.y = THREE.MathUtils.lerp(
+
+    blackHole.current.position.y = THREE.MathUtils.damp(
       blackHole.current.position.y,
-      state.pointer.y * 0.22,
-      0.025
+      targetY,
+      2,
+      delta
     );
   });
 
@@ -200,7 +217,7 @@ export default function AICore() {
     <>
       <StarField />
 
-      <group ref={blackHole}>
+      <group ref={blackHole} scale={0.82}>
         <AccretionDisk />
         <DiskParticles />
 
@@ -225,7 +242,13 @@ export default function AICore() {
       </group>
 
       <ambientLight intensity={0.08} />
-      <pointLight position={[4, 2, 5]} color="#ffad62" intensity={18} distance={12} />
+      <pointLight
+        position={[4, 2, 5]}
+        color="#ffad62"
+        intensity={18}
+        distance={12}
+      />
     </>
   );
 }
+
